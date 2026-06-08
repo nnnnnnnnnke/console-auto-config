@@ -1,0 +1,25 @@
+# コンソール自動Config投入ツール 設定ファイル
+
+serial:
+  baud_rate: 9600
+  data_bits: 8
+  parity: "none"       # none / even / odd
+  stop_bits: 1
+  timeout: 2            # シリアル読み取りタイムアウト(秒)
+
+monitor:
+  device_pattern: "/dev/tty.usb*"   # 監視するデバイスパターン
+  poll_interval: 1.0                 # デバイス検出ポーリング間隔(秒)
+  connect_delay: 2.0                 # デバイス検出後、接続までの待ち時間(秒)
+
+config:
+  directory: "./configs"             # configファイル格納ディレクトリ
+  default_file: ""                   # デフォルトで投入するconfigファイル名(空=対話選択)
+  line_delay: 0.1                    # config行ごとの送信間隔(秒)
+  enable_password: ""                # enableパスワード(空=スキップ)
+  pre_commands: []                   # config投入前に実行するコマンド (例: ["enable", "configure terminal"])
+  post_commands: []                  # config投入後に実行するコマンド (例: ["end", "write memory"])
+
+logging:
+  directory: "./logs"
+  save_output: true                  # 機器の応答をログに保存するか
